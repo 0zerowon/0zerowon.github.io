@@ -1,11 +1,252 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>2026년 2학기 학기말 일정</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.js"></script>
+    <script src="script.js"></script>
 </head>
+
 <body>
-    <h1>test</h1>
+    <header>
+        <h1>2026년 2학기 학기말 일정</h1>
+        <nav><a href="#about">설명</a> · <a href="#schedule">캘린더</a> · <a href="#contact">연락처</a></nav>
+    </header>
+    <main>
+        <section id="about" class="intro">
+            <h2>설명</h2>
+            <p>기초 웹 프로그래밍에서 배운 내용을 활용해 저의 학기말 일정을 캘린더로 만들었습니다.</p>
+        </section>
+        <section id="schedule">
+            <h2>학기말 일정</h2>
+            <div class="week-layout">
+                <div class="toolbar">
+                    <button type="button" id="previous" disabled>❮ 지난주</button>
+                    <button type="button" id="next">다음주 ❯</button>
+                    <label><input type="checkbox" id="hideInactive"> 종강·휴강 수업 숨기기</label>
+                </div>
+                <div class="weeks" data-role="slider">
+                    <div class="container">
+                        <section class="item" id="thisWeek">
+                            <h2>이번 주 · 12/6~12/12</h2>
+                            <table class="calendar">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">교시</th>
+                                        <th scope="col">월<br>12/7</th>
+                                        <th scope="col">화<br>12/8</th>
+                                        <th scope="col">수<br>12/9</th>
+                                        <th scope="col">목<br>12/10</th>
+                                        <th scope="col">금<br>12/11</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">과제 마감</th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="deadline"><span><strong>기초웹프로그래밍</strong><br>~23:59</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">1교시<br><small>09:10</small></th>
+                                        <td rowspan="2" class="event ended">
+                                            <span><strong>영어2</strong><br>09:10~11:00<br>종강</span>
+                                        </td>
+                                        <td rowspan="2" class="event cancelled">
+                                            <span><strong>통계학입문</strong><br>09:10~11:00<br>휴강</span>
+                                        </td>
+                                        <td rowspan="1" class="event"><span><strong>기초글쓰기</strong><br>09:10~10:00</span>
+                                        </td>
+                                        <td rowspan="2" class="event ended">
+                                            <span><strong>그리스로마신화</strong><br>09:10~11:00<br>종강</span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">2교시<br><small>10:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">3교시<br><small>11:10</small></th>
+                                        <td rowspan="2" class="event"><span><strong>기초글쓰기</strong><br>11:10~13:00</span>
+                                        </td>
+                                        <td rowspan="1" class="event ended">
+                                            <span><strong>그리스로마신화</strong><br>11:10~12:00<br>종강</span>
+                                        </td>
+                                        <td></td>
+                                        <td rowspan="2" class="event changed">
+                                            <span><strong>통계학입문</strong><br>11:10~13:00<br>보강</span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">4교시<br><small>12:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">5교시<br><small>13:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">6교시<br><small>14:10</small></th>
+                                        <td rowspan="2" class="event cancelled">
+                                            <span><strong>기초웹프로그래밍</strong><br>14:10~16:00<br>휴강</span>
+                                        </td>
+                                        <td rowspan="2" class="event ended">
+                                            <span><strong>파이썬프로그래밍</strong><br>14:10~16:00<br>종강</span>
+                                        </td>
+                                        <td rowspan="2" class="event changed">
+                                            <span><strong>기초웹프로그래밍</strong><br>14:10~16:00<br>특강</span>
+                                        </td>
+                                        <td rowspan="2" class="event">
+                                            <span><strong>프로그래밍언어및실습(1)</strong><br>14:10~16:00</span>
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">7교시<br><small>15:10</small></th>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">8교시<br><small>16:10</small></th>
+                                        <td rowspan="2" class="event ended">
+                                            <span><strong>파이썬프로그래밍</strong><br>16:10~18:00<br>종강</span>
+                                        </td>
+                                        <td rowspan="2" class="event cancelled">
+                                            <span><strong>프로그래밍언어및실습(1)</strong><br>16:10~18:00<br>휴강</span>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">9교시<br><small>17:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        <section class="item" id="nextWeek">
+                            <h2>다음 주 · 12/13~12/19</h2>
+                            <p>기말시험 기간 · 정규수업 없음</p>
+                            <table class="calendar">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">교시</th>
+                                        <th scope="col">월<br>12/14</th>
+                                        <th scope="col">화<br>12/15</th>
+                                        <th scope="col">수<br>12/16</th>
+                                        <th scope="col">목<br>12/17</th>
+                                        <th scope="col">금<br>12/18</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">과제 마감</th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td class="deadline"><span><strong>그리스로마신화</strong><br>~23:59</span></td>
+                                        <td class="deadline"><span><strong>기초글쓰기</strong><br>~23:59</span></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">1교시<br><small>09:10</small></th>
+                                        <td></td>
+                                        <td rowspan="2" class="exam"><strong>통계학입문</strong><br>09:10~11:00<br>기말고사</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">2교시<br><small>10:10</small></th>
+                                        <td class="exam"><strong>영어2</strong><br>10:00~11:00<br>기말고사</td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">3교시<br><small>11:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">4교시<br><small>12:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">5교시<br><small>13:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">6교시<br><small>14:10</small></th>
+                                        <td></td>
+                                        <td class="exam"><strong>파이썬프로그래밍</strong><br>16:10~17:10<br>기말고사</td>
+                                        <td rowspan="2" class="event changed">
+                                            <span><strong>기초웹프로그래밍</strong><br>14:10~16:00<br>과제 발표</span>
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">7교시<br><small>15:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">8교시<br><small>16:10</small></th>
+                                        <td></td>
+                                        <td rowspan="2" class="exam">
+                                            <strong>프로그래밍언어및실습(1)</strong><br>16:10~18:00<br>기말고사
+                                        </td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">9교시<br><small>17:10</small></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer id="contact">
+        <p>연락처 · <a href="mailto:songyoungwon@kunsan.ac.kr">songyoungwon@kunsan.ac.kr</a></p>
+    </footer>
 </body>
+
 </html>
